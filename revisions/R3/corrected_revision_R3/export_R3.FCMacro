@@ -1,0 +1,26 @@
+"""Export active photo-revision document after parameter edits."""
+import os
+import FreeCAD as App
+import Part,MeshPart
+out=os.path.dirname(os.path.abspath(__file__))
+doc=App.ActiveDocument
+if not doc or not doc.getObject('HalfCylinderIndentTool'): raise RuntimeError('Open the R3 FCStd first')
+doc.recompute()
+parts=[doc.getObject(n) for n in ['Tray','Lid','ContactNose']]
+for a in parts:
+    if a.Shape.isNull() or not a.Shape.isValid() or len(a.Shape.Solids)!=1: raise RuntimeError('Invalid solid '+a.Name)
+for i,a in enumerate(parts):
+    for b in parts[i+1:]:
+        if a.Shape.common(b.Shape).Volume>1e-6: raise RuntimeError('Parts interfere '+a.Name+' / '+b.Name)
+meshes=[]
+for a in parts:
+    s=a.Shape.copy()
+    if a.Name=='Lid': s.rotate(App.Vector(),App.Vector(1,0,0),180)
+    b=s.BoundBox; s.translate(App.Vector(-b.XMin,-b.YMin,-b.ZMin))
+    m=MeshPart.meshFromShape(Shape=s,LinearDeflection=.06,AngularDeflection=.15,Relative=False)
+    if not m.isSolid(): raise RuntimeError('Open mesh '+a.Name)
+    meshes.append(m)
+for a,m in zip(parts,meshes):
+    m.write(os.path.join(out,a.Name+'.stl')); a.Shape.exportStep(os.path.join(out,a.Name+'.step'))
+Part.export(parts,os.path.join(out,'assembly.step')); doc.save()
+print('R3 current document saved and exported')

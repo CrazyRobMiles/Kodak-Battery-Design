@@ -1,0 +1,46 @@
+Parameter,Default_mm,Basis
+Length,135,USER MEASURED total including handle
+Width,40,PHOTO ESTIMATE: main body roughly 4 grid intervals
+Height,13.5,USER MEASURED body thickness
+CapLength,19,USER MEASURED handle depth into battery
+CapWidth,46,PHOTO ESTIMATE: cap wider than body
+CapHeight,18,USER MEASURED handle thickness
+CapRadius,6,APPROXIMATION: curved rear upper cap corner in side view
+NoseLength,8,PHOTO ESTIMATE: replaceable five-slot contact nose
+EdgeChamfer,1,PHOTO ESTIMATE: equal-distance 45 degree body bevel; measure original
+Wall,1.5,DESIGN allowance; print/material dependent
+Floor,1.5,DESIGN allowance
+LidThickness,1.5,DESIGN allowance
+FitGap,0.2,DESIGN per-side locating clearance
+TongueDepth,1.5,DESIGN
+TongueWall,1,DESIGN
+BossRadius,2.7,DESIGN screw boss
+BossInset,3,DESIGN screw center from side
+PilotDiameter,1.6,DESIGN: verify actual screw
+ClearanceDiameter,2,DESIGN: verify actual screw
+HeadDiameter,3.5,DESIGN: verify actual screw
+HeadDepth,0.5,DESIGN: verify actual screw
+ElectronicsLength,20,DESIGN rear bay allocation; no board assumed
+DividerThickness,1.2,DESIGN
+DividerHeight,6,DESIGN above floor
+WireWidth,5,DESIGN
+WireDepth,3,DESIGN
+FifthSmallSlotEdge,29.85,USER MEASURED nearest edge of fifth small slot from Y=0
+SlotWidth,1.37,USER MEASURED small slot width
+FirstSmallSlotEdge,8.78,USER MEASURED nearest edge of first small slot from Y=0
+SlotLength,6,PHOTO ESTIMATE axial opening depth
+SlotDepth,4,ASSUMPTION: hidden internal slot depth
+KeyWidth,3,USER MEASURED large opening width
+KeyEdgeOffset,4.44,USER MEASURED nearest edge of large opening from Y=0
+FlangeLength,3,DESIGN nose internal mounting spigot length
+IndentX,16,PHOTO ESTIMATE groove center from contact end
+IndentLength,20,"PHOTO ESTIMATE groove axis runs along Y, vertical in annotated photo"
+IndentDepth,2,USER SPECIFIED: half-cylinder depth; radius equals depth
+IndentWeb,1.2,DESIGN minimum backing web below groove
+TabLength,9,PHOTO ESTIMATE axial projection from enlarged cap toward contacts
+TabWidth,22,USER MEASURED handle tab width
+TabThickness,2,PHOTO ESTIMATE tab thickness above body face
+TabHolePitch,12,PHOTO ESTIMATE two tab screw center spacing
+LockSeatDiameter,11,PHOTO ESTIMATE visible rotary lock seat; no mechanism modeled
+LockSeatDepth,4,ASSUMPTION hidden lock pocket depth
+LockAxleDiameter,3,ASSUMPTION provision only; measure original hardware

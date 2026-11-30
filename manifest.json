@@ -1,0 +1,602 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 79,
+    "sha256": "e0b1a44345cc2d344a86b7ed83a123775535ace20252d8b7ae61cc41710f1722"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 63,
+    "sha256": "44bdf00f121014fe73bca31bf5837df6dbd3f57af5738b8b4cda35a6fc1e8e26"
+  },
+  {
+    "path": "conversation-messages.json",
+    "bytes": 18048,
+    "sha256": "497a2d67c5b7f6f6fdab49329ce349e92e0d9b824ba3cae9f8ca7ef2eab3bc9c"
+  },
+  {
+    "path": "conversation.md",
+    "bytes": 16833,
+    "sha256": "e6e1d42dca5bff7032423ead026ca4032ef1f3052fbab186f19b1e52b45b2fd7"
+  },
+  {
+    "path": "photos/20261103_160245673_iOS.jpg",
+    "bytes": 1929142,
+    "sha256": "ba9dec8199079d5dfcb28ceffff404af64cdb4808898ad903a43c9a06424d289"
+  },
+  {
+    "path": "photos/20261103_160256395_iOS.jpg",
+    "bytes": 1319661,
+    "sha256": "18769af5794429b489a9d8c6b5179729634e1aaa90884abaed39e68e1fff99ac"
+  },
+  {
+    "path": "photos/20261103_160318392_iOS.jpg",
+    "bytes": 1499654,
+    "sha256": "985ac2b8eb8b760230bddbf3cfe6eca4d09ba8ab6dfcca3268809e2d1a80f68e"
+  },
+  {
+    "path": "photos/codex-clipboard-0c56d84a-08d4-437f-aefd-f21a44bec9e4.jpg",
+    "bytes": 370397,
+    "sha256": "df5da917459411ccc11a458eec8f82e9d603ce1ddd750efe2c88861d6adcfc13"
+  },
+  {
+    "path": "photos/codex-clipboard-0e7d458a-36bd-48cd-a03a-89541adfe0cc.jpg",
+    "bytes": 681400,
+    "sha256": "bed28eaae071187c2e95c06e1e8c1abdd4e6d4e48ce390915e68bbe5f4e4182c"
+  },
+  {
+    "path": "photos/codex-clipboard-2102135b-6559-49f9-b107-ffec3d59b96b.jpg",
+    "bytes": 686882,
+    "sha256": "2cc037b670af43e68ca445edff3893f082ca0ab707c885d40c06bf4332bd0080"
+  },
+  {
+    "path": "photos/codex-clipboard-49404097-45fa-4792-8a2b-b806f2e505d4.jpg",
+    "bytes": 611859,
+    "sha256": "17513e2652ed4614f72ae157751dad43918448271c6a04f542311bd789ddb6d5"
+  },
+  {
+    "path": "photos/codex-clipboard-531fa304-cc87-403c-bcf4-8465c6266e05.jpg",
+    "bytes": 588118,
+    "sha256": "2f762a246a66bb2f80c84ea68a7338a395232c21b7b233067bc0289a9e329ac6"
+  },
+  {
+    "path": "photos/codex-clipboard-53d1ffd4-9250-431c-b46c-6ea1ded6c4b5.jpg",
+    "bytes": 311468,
+    "sha256": "68ef7de62cac22fd397630f82c40c5b6b733c4010968a4a060f7f43d3f82e700"
+  },
+  {
+    "path": "photos/codex-clipboard-84fd33a6-3b7f-4ec3-aaf8-ae37ffadd5f6.jpg",
+    "bytes": 670058,
+    "sha256": "98fc85a1ec9668f7b842a084ff64d73a404337da21cfb715bc90d281440fdbc7"
+  },
+  {
+    "path": "photos/codex-clipboard-e22670f8-3558-4183-9cce-d309cf5f763f.jpg",
+    "bytes": 713655,
+    "sha256": "1434a1dcf5e87a3da7d76e6632a0dcffe5dcdeb91cb05448477958cc83d41047"
+  },
+  {
+    "path": "photos/codex-clipboard-ee1221e5-6d88-45ba-9990-3f6c1e7f8f61.jpg",
+    "bytes": 590462,
+    "sha256": "c37a31b0eb8b3e19d0495c1055aa888fbb700146b79a8d39fd58ab3ed35097a9"
+  },
+  {
+    "path": "photos/codex-clipboard-f00e15fc-20b3-4496-824c-3afb00f3c6b2.jpg",
+    "bytes": 570310,
+    "sha256": "bd4d25ff28a0bbfbbb43e1e25ac93df2abc9f8147d0ede13500f0a5761635c00"
+  },
+  {
+    "path": "photos/comments.jpg",
+    "bytes": 1876190,
+    "sha256": "a56c1d1f3d3fc1af0b707f9b8bbf67b8f09d167ab2ee9e3774962693722cf24a"
+  },
+  {
+    "path": "photos/provenance.json",
+    "bytes": 3831,
+    "sha256": "7b6d01c72c48cc890bd436bb3cff44addf12083ed9e7cc8315a88d2262452a9f"
+  },
+  {
+    "path": "README.md",
+    "bytes": 8368,
+    "sha256": "2bcf1349b86fcafcc2defc17a55f0a3353e4ff6ea07eea4e49e23254a1d68b81"
+  },
+  {
+    "path": "revisions/R1/assembly_UNVERIFIED.step",
+    "bytes": 109012,
+    "sha256": "e346bc4dec9ec9ea2be6f0b712020a1c068bcbf8a6dce1970215c8867dc61a5d"
+  },
+  {
+    "path": "revisions/R1/BlankCarrier_UNVERIFIED.step",
+    "bytes": 12075,
+    "sha256": "5a9aaa37cbe5fa35a953cb119854de044da5b331a537c94860e60944de1d7fea"
+  },
+  {
+    "path": "revisions/R1/BlankCarrier_UNVERIFIED.stl",
+    "bytes": 1484,
+    "sha256": "f454878bbaf568d6aedaa8c5748bfcd47c1c104b509a2aff180a1d01a9922f6a"
+  },
+  {
+    "path": "revisions/R1/build_enclosure.FCMacro",
+    "bytes": 9835,
+    "sha256": "4d7183387500b77bf202379e5598ed60bcac365336cb1fafc19e123d9b5748cc"
+  },
+  {
+    "path": "revisions/R1/export_current.FCMacro",
+    "bytes": 1502,
+    "sha256": "4f7e10d234bd5d1b440ecdeb6a72fa54694ad06deafff78d154b995714e17650"
+  },
+  {
+    "path": "revisions/R1/Kodak14n_UNVERIFIED_Concept.FCStd",
+    "bytes": 75979,
+    "sha256": "d966a76bf5a6d349b56d5422af6f69118ee6e156ddf7f5a16ceae3cbfcbb0990"
+  },
+  {
+    "path": "revisions/R1/Lid_UNVERIFIED.step",
+    "bytes": 40417,
+    "sha256": "4bcb2f3b0702a1817c47ee932fa2e66a16f484fea42c6663f540c3f2f7c1dd1e"
+  },
+  {
+    "path": "revisions/R1/Lid_UNVERIFIED.stl",
+    "bytes": 116684,
+    "sha256": "3345dbd2b1473c6f2684fd79cbcc6cc129801f8cad45ddb25b8832bacea8ea0a"
+  },
+  {
+    "path": "revisions/R1/preview.png",
+    "bytes": 367791,
+    "sha256": "16ca4ee0b18f9981db818d81357bd0b9ad6084f4f0d9dd351359590109886741"
+  },
+  {
+    "path": "revisions/R1/README.md",
+    "bytes": 7070,
+    "sha256": "f829056fa28f4c693fd2bd187e3fdf7183c8b22bfd82fd38bdaa5dad27bc66b9"
+  },
+  {
+    "path": "revisions/R1/Tray_UNVERIFIED.step",
+    "bytes": 56684,
+    "sha256": "921316acc8469c0952e8b738c0b1bf7203efb4a46fdc730a6031f2c919e76a94"
+  },
+  {
+    "path": "revisions/R1/Tray_UNVERIFIED.stl",
+    "bytes": 87684,
+    "sha256": "017667ad2e64f91ee06c38d506f1af4464ba413cbceb656a3226a95fe59b3987"
+  },
+  {
+    "path": "revisions/R1/validation.json",
+    "bytes": 1151,
+    "sha256": "fc84da8e65fa8dddf409b4e8cae3febb65277ecf0792486a5a39ef956fd6a3df"
+  },
+  {
+    "path": "revisions/R2/build_photo_revision.FCMacro",
+    "bytes": 11442,
+    "sha256": "af8fc068229a3613789aee234a147341724db9b8a7503a801f770e76141335a5"
+  },
+  {
+    "path": "revisions/R2/photo_revision/assembly.step",
+    "bytes": 137639,
+    "sha256": "14fcc29acae40c8cd5c8e04287daabbebe9ff623259ff04b365d62287a7e6764"
+  },
+  {
+    "path": "revisions/R2/photo_revision/ContactNose.step",
+    "bytes": 44587,
+    "sha256": "05f35a6444de816b4ef0bdee133b09834edb7e3fd8bcaa1b724c1febe4abe383"
+  },
+  {
+    "path": "revisions/R2/photo_revision/ContactNose.stl",
+    "bytes": 39884,
+    "sha256": "b50e77231a978ecc8ce2486180f778dc8e84803f5bdaad67e5c980ef63c99fc7"
+  },
+  {
+    "path": "revisions/R2/photo_revision/export_R2.FCMacro",
+    "bytes": 1265,
+    "sha256": "7892a9bc9164832bf498fd4d30ceb876291dd8bec5ebcef1760cab1b4f71d195"
+  },
+  {
+    "path": "revisions/R2/photo_revision/Kodak14n_Photo_R2_FIT_UNVERIFIED.FCStd",
+    "bytes": 101982,
+    "sha256": "17eaaed2c48d6e692a63332d32871199729c09b664d63f56f7813936d4e9dc9f"
+  },
+  {
+    "path": "revisions/R2/photo_revision/Lid.step",
+    "bytes": 35028,
+    "sha256": "7c29d8f7ca44019a028cf66be404e11195d8db98c1e059dc374dcdf48e6a9139"
+  },
+  {
+    "path": "revisions/R2/photo_revision/Lid.stl",
+    "bytes": 138284,
+    "sha256": "0227c72b261816780c84f258cad15dba0ddbd0c68ba5048ae4f25ca5135bed80"
+  },
+  {
+    "path": "revisions/R2/photo_revision/parameters.csv",
+    "bytes": 2097,
+    "sha256": "11ec2163cd87103b8ab2800d5402d513406b2bcf3b383d5f148157f5a2532261"
+  },
+  {
+    "path": "revisions/R2/photo_revision/preview_R2.png",
+    "bytes": 62672,
+    "sha256": "2e831ebba66f86e7e048fe6902ee4226f2b2526b8c978bdef2080c5210f0b697"
+  },
+  {
+    "path": "revisions/R2/photo_revision/README_R2.md",
+    "bytes": 8362,
+    "sha256": "5b40c80c9793622eebef650e0eae89a3b76e90aa03c8e32b8e3f9e45c43562f8"
+  },
+  {
+    "path": "revisions/R2/photo_revision/Tray.step",
+    "bytes": 56802,
+    "sha256": "8b277bbd80cbb8f5c067f68b764571edc97297be57857dc3462eb1ff7d11698e"
+  },
+  {
+    "path": "revisions/R2/photo_revision/Tray.stl",
+    "bytes": 182384,
+    "sha256": "bc85c400ed80036573d0510b6e7edc7961eaeca932f2724bf98dbfc9b00d7296"
+  },
+  {
+    "path": "revisions/R2/photo_revision/validation.json",
+    "bytes": 1282,
+    "sha256": "8a70491282824e0aa56bf44c4fae1448fd44299d3b17b5240181d92d11c12559"
+  },
+  {
+    "path": "revisions/R3/build_corrected_R3.FCMacro",
+    "bytes": 13869,
+    "sha256": "235510795f83376f0e886bef747c172acdf5ac60316442b99acab2aa8609b931"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/assembly.step",
+    "bytes": 161528,
+    "sha256": "2d9c6b8fee22d73df86d0021d4f77af0832585bb0bd6fbcfaedc356bf18999c0"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/ContactNose.step",
+    "bytes": 44725,
+    "sha256": "7cffc4b190fed0b536b187bc9979673e03b12620c0ebb8bead003562e9ad9a8d"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/ContactNose.stl",
+    "bytes": 39884,
+    "sha256": "da0d4e80f233870cac5106349c019591eeda71bc256f29abde1e4eb55480a5ed"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/export_R3.FCMacro",
+    "bytes": 1302,
+    "sha256": "21b1aad2d572ac5d656170d182e8fc0231865584cbabb0eb91d580245a00f65a"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/Kodak14n_Photo_R3_FIT_UNVERIFIED.FCStd",
+    "bytes": 149456,
+    "sha256": "dd78369d8963783a1682e0a0b91395cc744b42dbbcf1f0610e281e40a96850a7"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/Lid.step",
+    "bytes": 38051,
+    "sha256": "1057049e2fb507d0e363af3358b57c72a55a73d0913e87db69c23d553df5063b"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/Lid.stl",
+    "bytes": 146884,
+    "sha256": "f52178013d6ec02f557f6d158e0fb0784a56e42aefcf72bc139203ae73d25f15"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/parameters.csv",
+    "bytes": 2377,
+    "sha256": "f22d9ea253e2da0f374b8a8144caffb1e8fe19213e03b736d7bfe4e676aa9dad"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/preview_R3.png",
+    "bytes": 99401,
+    "sha256": "31ee017df4f882b7e8856f2ca86421de5c8935dedc35515865a48d7dd243999d"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/README_R3.md",
+    "bytes": 4770,
+    "sha256": "7e40e6b8e9efc3774bb0cbfdd0a7f34429e61ce9512bfb6a5b6bde0e64aa0e50"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/Tray.step",
+    "bytes": 77381,
+    "sha256": "959e9d23d851d9c273023d7a395024148c8b795ea65ce4e19305f566a0ebf1b6"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/Tray.stl",
+    "bytes": 260184,
+    "sha256": "220a4b8619d9edab563a48e0cb8faa2fb3b7f45d1e0664675a181630b55b8800"
+  },
+  {
+    "path": "revisions/R3/corrected_revision_R3/validation.json",
+    "bytes": 1617,
+    "sha256": "62eb29f33aeefa8f2d4cc614367c6e93828dac7ee1fe0c7e5e92c4857f47ce22"
+  },
+  {
+    "path": "revisions/R4/build_corrected_R4.FCMacro",
+    "bytes": 13908,
+    "sha256": "5215d423ca5c9f9c25ebe642d4b61f01f8ff83709001dbb222d5e848a61f0d9c"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/assembly.step",
+    "bytes": 161534,
+    "sha256": "e75d8dae55aa902d61bb0243501f40deac4af30f85f47617f13751874148fd4b"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/ContactNose.step",
+    "bytes": 44731,
+    "sha256": "8c5e7e4e5a4697cfef205e9b6c6cae3a8da815a1dcf9f5032e7a6847cb38a4d3"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/ContactNose.stl",
+    "bytes": 39884,
+    "sha256": "c582c77064b980fd6629bec4e66e48b7aca3b0c9f216f33ea8e255156e72c968"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/export_R4.FCMacro",
+    "bytes": 1302,
+    "sha256": "27d97f921e7af4b9dd00dbbe4fbde480950f4101cc2bbd337cef61d9d58c11c2"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/Kodak14n_Photo_R4_FIT_UNVERIFIED.FCStd",
+    "bytes": 149373,
+    "sha256": "0c5ba00ad31d02d98b02d1ff9ad72126ca9ac802a1f446303384f360d07dddf3"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/Lid.step",
+    "bytes": 38051,
+    "sha256": "a50dc767355507c95b5c934763831ad92c8930811fe15b37721dfda8ff45934a"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/Lid.stl",
+    "bytes": 146884,
+    "sha256": "f52178013d6ec02f557f6d158e0fb0784a56e42aefcf72bc139203ae73d25f15"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/parameters.csv",
+    "bytes": 2377,
+    "sha256": "f22d9ea253e2da0f374b8a8144caffb1e8fe19213e03b736d7bfe4e676aa9dad"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/preview_R4.png",
+    "bytes": 98171,
+    "sha256": "f57682d75313f1b7681e2f3f231bb319e7f304e69673737ded576e7c2fb5717b"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/README_R4.md",
+    "bytes": 4972,
+    "sha256": "2a8b879b6d5e235a580bb103feeafe1a621b1bff6461916b7b5dac9c01900133"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/Tray.step",
+    "bytes": 77381,
+    "sha256": "6d92e0dc46da1faa46a78d34fce74e51b1b28593498954cfa4fc2c5046ffe016"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/Tray.stl",
+    "bytes": 260184,
+    "sha256": "220a4b8619d9edab563a48e0cb8faa2fb3b7f45d1e0664675a181630b55b8800"
+  },
+  {
+    "path": "revisions/R4/corrected_revision_R4/validation.json",
+    "bytes": 1630,
+    "sha256": "77fac7d5f5d459a3c6f6d97ff0b90546edff784e568d940ae3fe5c4a90520a2b"
+  },
+  {
+    "path": "revisions/R5/build_corrected_R5.FCMacro",
+    "bytes": 16857,
+    "sha256": "84642930cf391ba49e24780bb2be11fc909d5d0bedd9d0a793fa6d13445de7c7"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/assembly.step",
+    "bytes": 190559,
+    "sha256": "8ceca320cc56c8dff090b2dbbcb1ccf49d6ab61d2186000df46463474aad46f7"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/ContactNose.step",
+    "bytes": 64960,
+    "sha256": "0a77d8071eb64509f9bb9e8cee9351fecda89dfe1335c46498cda3433e41c82f"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/ContactNose.stl",
+    "bytes": 42684,
+    "sha256": "275d7265116baf44e5beae48f44386b2ac95dcd0fcbe80787f1f00b4fbccba94"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/export_R5.FCMacro",
+    "bytes": 1302,
+    "sha256": "83228276b2bb3e36290228acebdbad792f5dd8dbedd11baedf337a5459815b8d"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/Kodak14n_Photo_R5_FIT_UNVERIFIED.FCStd",
+    "bytes": 218444,
+    "sha256": "400a4b3423878b141502017f4f540ff7a77e6504bb43e1843227cc4a04e7a02f"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/Lid.step",
+    "bytes": 40872,
+    "sha256": "4290d05455e5390abb89e12071c46e69ceb2a174597d30841ee00d8acc09f59b"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/Lid.stl",
+    "bytes": 147284,
+    "sha256": "ca6e9e3e9bde705f5477615a9a169c9cf8641b88becddc7cac96af597f83f622"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/parameters.csv",
+    "bytes": 2526,
+    "sha256": "2c8748bab9a382b2a09cf01a4586ee59d11b4ff8d1c18013164163b0c07b8c29"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/preview_R5.png",
+    "bytes": 98688,
+    "sha256": "8af007322341e4fdba56e986e568c7ffb3a93a74a60496fbf040a805f6f55cf5"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/README_R5.md",
+    "bytes": 5856,
+    "sha256": "f06d657cbe7c478556ef9276586547755ac0c018162916373c0c1f6bcaab3309"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/Tray.step",
+    "bytes": 83302,
+    "sha256": "b0dac4ad04366ffbeb1d4c6dcf66c6418d43570b76e821c8759563a9d4017092"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/Tray.stl",
+    "bytes": 260984,
+    "sha256": "373316fc755c9fd2bbd849c908a357ef0e2093074b39b33b76cbd927ec510eee"
+  },
+  {
+    "path": "revisions/R5/corrected_revision_R5/validation.json",
+    "bytes": 2099,
+    "sha256": "781ff598bb0f3bb15ae906d419d3d03004f1c5be26b5689c8d6fbc2e64921de4"
+  },
+  {
+    "path": "revisions/R6/build_measured_R6.FCMacro",
+    "bytes": 16773,
+    "sha256": "ec8d1e32b5979cd2e55af99a5e2b631cba0c37c8941983a474c8ba8d1b561619"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/assembly.step",
+    "bytes": 190747,
+    "sha256": "397030a9e64f1721e2e23ec209453fc7572fe3706ac55d051ee86d0b795be1ed"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/ContactNose.step",
+    "bytes": 65383,
+    "sha256": "24464deed5aeeda067be313ebddd141dede9d429293ae96b4a19180fa8662c13"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/ContactNose.stl",
+    "bytes": 42684,
+    "sha256": "337138c09df486b2e8d8cfdead87470a260caa506461e5bd7f9e11184b308c5a"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/export_R6.FCMacro",
+    "bytes": 1302,
+    "sha256": "afe80df61d6a036b44cfeb1aed35f6e01bcc881eaf303c8a975bfca901a63a81"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/Kodak14n_Photo_R6_FIT_UNVERIFIED.FCStd",
+    "bytes": 215885,
+    "sha256": "d82cad41edfb2ce44de82774c61f88d41f94d7d2280e9d2d5c3533de990b77db"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/Lid.step",
+    "bytes": 40927,
+    "sha256": "02d62d8a95e8df11b6738b266a488741c60e0b98d957f31a40ab71b804cc65f8"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/Lid.stl",
+    "bytes": 147284,
+    "sha256": "086389538667628c7a079ff77cd551190d3ab92da44b1e2adba0dea0b2aec347"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/parameters.csv",
+    "bytes": 2407,
+    "sha256": "4a06cb457f566ac78a4fda3212d6b72e12ac44f927b9acdfddeb0becbea9fbd2"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/Tray.step",
+    "bytes": 83013,
+    "sha256": "7cc7b71abd0aa307e78d558df8bd39b1d4cfd4cccca87ab7f187dc788a7347ad"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/Tray.stl",
+    "bytes": 261484,
+    "sha256": "80cb289e9cb1a91a5a91628f0eb6cdfd2b02211a3f6c6a9e00e1e60fd6d00255"
+  },
+  {
+    "path": "revisions/R6/measured_revision_R6/validation.json",
+    "bytes": 1439,
+    "sha256": "aef76a260d8e8f150cec1c68bfacf7eb1c4973a67df22eb9fedcdccfbf370aab"
+  },
+  {
+    "path": "revisions/R6/README.md",
+    "bytes": 597,
+    "sha256": "eb370bc265b8aeb3f976590a04b1300039ad92d45c9c5675be76ff4520ed5e6a"
+  },
+  {
+    "path": "revisions/R7/build_measured_R7.FCMacro",
+    "bytes": 20537,
+    "sha256": "c62c5ef70b2c8d78755d86d9980c9d4fb96ef3bccb38d39f12ee590b5bcee960"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/assembly.step",
+    "bytes": 203738,
+    "sha256": "d92cdbc23541d85177268a70d38aee4b60ed592aceab221a97e6daf30a21a535"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/battery_segment_assembly.step",
+    "bytes": 177273,
+    "sha256": "c7c1a85cb737c39924ad1bed096e42e024203bbd4a49de91c188c1d38061f1b5"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/ContactNose.step",
+    "bytes": 68545,
+    "sha256": "e2f5af6eaa3624f2a55c8d45e51f58b3b4bf094d34ac2a74527f38c02d5d091e"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/ContactNose.stl",
+    "bytes": 45784,
+    "sha256": "006755a0a251ebd4cf2b2fca7fa2b02360a5770b0bbb0d9f2fa69b56fc4227a0"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/export_R7.FCMacro",
+    "bytes": 1521,
+    "sha256": "31c5b9b23cf87cc89cb9a22656e9638afd9de1e8120b698e8e11781d8d6156f6"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Handle.step",
+    "bytes": 26620,
+    "sha256": "c299b4841d23d0d96d53f2d51b2e7a4a2d34d5edd2171ff485141b0ae9b3887e"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Handle.stl",
+    "bytes": 108684,
+    "sha256": "11758d1651fdcfa73b0b6b56fdce7b97826383a9c93490b491be62bd10bf7d44"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/handle_assembly.step",
+    "bytes": 26620,
+    "sha256": "89641571d93f58555f482fb8cdae82de13894e29cb18bb21d180a7e1a3123a3b"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Kodak14n_Photo_R7_FIT_UNVERIFIED.FCStd",
+    "bytes": 273187,
+    "sha256": "81fd6fbdb4f165062e44f9338fd432ec0dc9ccb1369cd5140e03b9982fb46010"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Lid.step",
+    "bytes": 38479,
+    "sha256": "d74b9f48fa709b5a412e052156e6c1f300be5789fffc308e5049ece89cb12dad"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Lid.stl",
+    "bytes": 146884,
+    "sha256": "476cb9931840613950200ea71f3ebef5c11502cd70e44d422957f6488e694d8c"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/parameters.csv",
+    "bytes": 2874,
+    "sha256": "15e763bae260b157c6aa7c145698dffb670399f1b1da05c6d6b962c3c2849f00"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/preview_R7.png",
+    "bytes": 106327,
+    "sha256": "b3102ad06d7baa1d228a492295e2b7f3629400a848a8547eafacca061b5387a5"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/README_R7.md",
+    "bytes": 6240,
+    "sha256": "a667df82fe364bf07fe5f71e931a5d60df3ee5dec188517af38ac0ccf44bf69e"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Tray.step",
+    "bytes": 68842,
+    "sha256": "625ef0eca8c038e8bfd5c620f36a249d6f10564c636124d3048f123292e94fd1"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/Tray.stl",
+    "bytes": 270584,
+    "sha256": "e2c3eb01eea9f97efda97c2407e2d5302d8a444e7e8831bf39835f8581b0238f"
+  },
+  {
+    "path": "revisions/R7/measured_revision_R7/validation.json",
+    "bytes": 2396,
+    "sha256": "1a12061417ca95e5420e9a76cc753781e15ef7cd97c03d8425b13f721d135dc5"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "status": "Photo-informed R2, 10 mm main grid confirmed by user; fit NOT verified",
+  "FreeCAD": [
+    "1",
+    "0",
+    "2",
+    "39319 (Git)",
+    "https://github.com/FreeCAD/FreeCAD",
+    "2025/08/05 20:19:07",
+    "(HEAD detached at 1.0.2)",
+    "256fc7eff3379911ab5daf88e10182c509aa8052"
+  ],
+  "parts": {
+    "Tray": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 24888.886463692303,
+      "closed_STL": true,
+      "triangles": 3646
+    },
+    "Lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 7135.491374382405,
+      "closed_STL": true,
+      "triangles": 2764
+    },
+    "ContactNose": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4897.995045613622,
+      "closed_STL": true,
+      "triangles": 796
+    }
+  },
+  "checks": [
+    "All three native solids valid; closed STL meshes; no assembled solid overlap",
+    "Length edit to 145 mm passed recompute and interference checks",
+    "Width edit to 42 mm passed recompute and interference checks",
+    "Height edit to 14 mm passed recompute and interference checks",
+    "Saved FCStd reopened and all final solids recomputed successfully",
+    "Export macro executed on reopened document; STEP reimport has three solids"
+  ]
+}

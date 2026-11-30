@@ -1,0 +1,47 @@
+{
+  "status": "Photo-informed R3, 10 mm main grid confirmed by user; fit NOT verified",
+  "FreeCAD": [
+    "1",
+    "0",
+    "2",
+    "39319 (Git)",
+    "https://github.com/FreeCAD/FreeCAD",
+    "2025/08/05 20:19:07",
+    "(HEAD detached at 1.0.2)",
+    "256fc7eff3379911ab5daf88e10182c509aa8052"
+  ],
+  "parts": {
+    "Tray": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 25829.926096843446,
+      "closed_STL": true,
+      "triangles": 5202
+    },
+    "Lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 6632.539668238811,
+      "closed_STL": true,
+      "triangles": 2936
+    },
+    "ContactNose": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4897.995045613621,
+      "closed_STL": true,
+      "triangles": 796
+    }
+  },
+  "checks": [
+    "Targeted checks: slots open at Z=0 and end at Z=4; half-cylinder radius/depth 2 mm; intact backing web; projecting tab material present",
+    "All three native solids valid; closed STL meshes; no assembled solid overlap",
+    "Length edit to 145 mm passed recompute and interference checks",
+    "Width edit to 42 mm passed recompute and interference checks",
+    "Height edit to 14 mm passed recompute and interference checks",
+    "Saved FCStd reopened; valid single solids; six nose openings probed as open below and closed above",
+    "IndentDepth edit passed recompute, solid validity and noninterference",
+    "TabLength edit passed recompute, solid validity and noninterference",
+    "Current R3 export macro passed; assembly STEP reimported as three valid solids"
+  ]
+}

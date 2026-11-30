@@ -1,0 +1,142 @@
+"""Run in FreeCAD 1.0+; builds a concept, NOT a dimensioned Kodak replica.
+All dimensions are demonstration assumptions, in mm. No electrical design.
+Native expressions keep the saved FCStd editable without this macro.
+"""
+import os, json
+import FreeCAD as App
+import Part, MeshPart
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+doc = App.newDocument('Kodak14n_UNVERIFIED_Concept')
+sheet = doc.addObject('Spreadsheet::Sheet','Parameters')
+sheet.Label = 'Parameters - ALL dimensions unverified'
+sheet.set('A1','PARAMETER'); sheet.set('B1','VALUE'); sheet.set('C1','STATUS / PURPOSE')
+params = [
+ ('Length',75,'Assumed overall X; insertion axis'),
+ ('Width',40,'Assumed overall Y'),
+ ('Height',25,'Assumed assembled Z'),
+ ('Wall',2,'Prototype side wall'),('Floor',2,'Prototype floor'),
+ ('LidThickness',2,'Flush top lid'),('FitGap',0.25,'Per-side tongue clearance; tune by print'),
+ ('TongueDepth',2,'Lid locating tongue engagement'),('TongueWall',1.2,'Tongue thickness'),
+ ('BossRadius',3.5,'Corner screw boss radius'),('BossInset',4,'Boss axis distance from outer edges'),
+ ('PilotDiameter',1.8,'Assumed pilot; select actual fastener before printing'),
+ ('ClearanceDiameter',2.4,'Assumed lid screw clearance'),
+ ('HeadDiameter',4.5,'Assumed cylindrical head recess'),('HeadDepth',0.8,'Head counterbore depth'),
+ ('ElectronicsLength',18,'Rear bay length; no board assumed'),
+ ('DividerThickness',1.5,'Integral separating wall'),('DividerHeight',12,'Above floor'),
+ ('WireWidth',6,'Divider top notch width'),('WireDepth',4,'Divider notch depth'),
+ ('RailStart',10,'Unverified side guide relief start X'),('RailLength',50,'Unverified guide relief length'),
+ ('RailDepth',0.6,'Unverified guide relief depth each side'),('RailZ',8,'Guide relief bottom Z'),
+ ('RailHeight',2,'Guide relief height'),
+ ('WindowWidth',14,'Unverified front carrier aperture Y'),('WindowHeight',7,'Front carrier aperture Z'),
+ ('WindowZ',8,'Front aperture bottom Z'),('CarrierGap',0.2,'Per-side carrier clearance'),
+ ('CarrierFlange',1.5,'Interior retaining flange overlap'),('CarrierFlangeThickness',1,'Interior flange thickness'),
+ ('LatchWidth',8,'Unverified rear latch relief Y'),('LatchHeight',3,'Rear latch relief Z'),
+ ('LatchZ',6,'Rear latch relief bottom Z'),('LatchDepth',0.6,'Rear latch recess depth'),
+]
+for row,(name,value,note) in enumerate(params,2):
+    sheet.set('A'+str(row),name); sheet.set('B'+str(row),str(value)+' mm')
+    sheet.setAlias('B'+str(row),name); sheet.set('C'+str(row),'UNVERIFIED - '+note)
+sheet.setColumnWidth('A',205); sheet.setColumnWidth('B',100); sheet.setColumnWidth('C',540)
+sheet.set('A38','SOURCE'); sheet.set('C38','No photographs accessible; all values are concept assumptions.')
+sheet.set('A39','ELECTRICAL'); sheet.set('C39','No cells, voltage, wiring, pinout, terminals or protection specified.')
+sheet.set('A40','DATUM'); sheet.set('C40','X=0 front contact end; Z=0 bottom; lid top Z=Height.')
+
+def expr(ob,prop,e): ob.setExpression(prop,e.replace('p.','Parameters.'))
+def box(name,l,w,h,x='0 mm',y='0 mm',z='0 mm'):
+    ob=doc.addObject('Part::Box',name)
+    for prop,v in [('Length',l),('Width',w),('Height',h),('Placement.Base.x',x),('Placement.Base.y',y),('Placement.Base.z',z)]: expr(ob,prop,v)
+    return ob
+def cyl(name,r,h,x,y,z):
+    ob=doc.addObject('Part::Cylinder',name)
+    for prop,v in [('Radius',r),('Height',h),('Placement.Base.x',x),('Placement.Base.y',y),('Placement.Base.z',z)]: expr(ob,prop,v)
+    return ob
+def fuse(name,items):
+    ob=doc.addObject('Part::MultiFuse',name); ob.Shapes=items; ob.Refine=True; return ob
+def cut(name,a,b):
+    ob=doc.addObject('Part::Cut',name); ob.Base=a; ob.Tool=b; ob.Refine=True; return ob
+
+outer=box('Envelope','p.Length','p.Width','p.Height-p.LidThickness')
+inner=box('CellAndControlCavity','p.Length-2*p.Wall','p.Width-2*p.Wall','p.Height','p.Wall','p.Wall','p.Floor')
+tray=cut('HollowTray',outer,inner)
+div=box('BayDivider','p.DividerThickness','p.Width-2*p.Wall','p.DividerHeight','p.Length-p.Wall-p.ElectronicsLength-p.DividerThickness','p.Wall','p.Floor')
+notch=box('WirePassageTool','p.DividerThickness+2 mm','p.WireWidth','p.WireDepth+1 mm','p.Length-p.Wall-p.ElectronicsLength-p.DividerThickness-1 mm','(p.Width-p.WireWidth)/2','p.Floor+p.DividerHeight-p.WireDepth')
+div=cut('NotchedDivider',div,notch)
+axes=[('p.BossInset','p.BossInset'),('p.Length-p.BossInset','p.BossInset'),('p.BossInset','p.Width-p.BossInset'),('p.Length-p.BossInset','p.Width-p.BossInset')]
+bosses=[cyl('ScrewBoss'+str(i),'p.BossRadius','p.Height-p.LidThickness-p.Floor',x,y,'p.Floor') for i,(x,y) in enumerate(axes)]
+tray=fuse('TrayWithDividerAndBosses',[tray,div]+bosses)
+pilots=[cyl('PilotTool'+str(i),'p.PilotDiameter/2','p.Height',x,y,'p.Floor') for i,(x,y) in enumerate(axes)]
+tray=cut('TrayWithPilots',tray,fuse('PilotTools',pilots))
+tools=[]
+for i,y in enumerate(['-1 mm','p.Width-p.RailDepth']):
+    tools.append(box('SideGuideReliefTool'+str(i),'p.RailLength','p.RailDepth+1 mm','p.RailHeight','p.RailStart',y,'p.RailZ'))
+tools.append(box('FrontCarrierOpeningTool','p.Wall+2 mm','p.WindowWidth','p.WindowHeight','-1 mm','(p.Width-p.WindowWidth)/2','p.WindowZ'))
+tools.append(box('LatchReliefTool','p.LatchDepth+1 mm','p.LatchWidth','p.LatchHeight','p.Length-p.LatchDepth','(p.Width-p.LatchWidth)/2','p.LatchZ'))
+tray=cut('Tray',tray,fuse('UNVERIFIED_CameraInterfaceTools',tools))
+tray.Label='Tray - UNVERIFIED camera fit'
+
+plate=box('LidPlate','p.Length','p.Width','p.LidThickness','0 mm','0 mm','p.Height-p.LidThickness')
+# Interrupted tongue clears all corner bosses and front interface flange.
+tx='p.Wall+p.FitGap'; ty='p.Wall+p.FitGap'; tz='p.Height-p.LidThickness-p.TongueDepth'
+ends='p.BossInset+p.BossRadius+p.FitGap'
+tongues=[]
+for i,y in enumerate([ty,'p.Width-p.Wall-p.FitGap-p.TongueWall']):
+    tongues.append(box('LongTongue'+str(i),'p.Length-2*('+ends+')','p.TongueWall','p.TongueDepth',ends,y,tz))
+for i,x in enumerate([tx,'p.Length-p.Wall-p.FitGap-p.TongueWall']):
+    tongues.append(box('EndTongue'+str(i),'p.TongueWall','p.Width-2*('+ends+')','p.TongueDepth',x,ends,tz))
+lid=fuse('LidWithTongue',[plate]+tongues)
+holes=[]
+for i,(x,y) in enumerate(axes):
+    holes.append(cyl('LidClearanceTool'+str(i),'p.ClearanceDiameter/2','p.LidThickness+2 mm',x,y,'p.Height-p.LidThickness-1 mm'))
+    holes.append(cyl('HeadRecessTool'+str(i),'p.HeadDiameter/2','p.HeadDepth+1 mm',x,y,'p.Height-p.HeadDepth'))
+lid=cut('Lid',lid,fuse('LidHoleTools',holes)); lid.Label='Removable lid - four recessed screws'
+
+plug=box('CarrierPlug','p.Wall','p.WindowWidth-2*p.CarrierGap','p.WindowHeight-2*p.CarrierGap','0 mm','(p.Width-p.WindowWidth)/2+p.CarrierGap','p.WindowZ+p.CarrierGap')
+flange=box('CarrierRetainingFlange','p.CarrierFlangeThickness','p.WindowWidth+2*p.CarrierFlange','p.WindowHeight+2*p.CarrierFlange','p.Wall','(p.Width-p.WindowWidth)/2-p.CarrierFlange','p.WindowZ-p.CarrierFlange')
+carrier=fuse('BlankCarrier',[plug,flange]); carrier.Label='Blank contact carrier - NO terminal geometry or pinout'
+
+for ob in [tray,lid,carrier]:
+    ob.addProperty('App::PropertyString','Verification','Design status'); ob.Verification='UNVERIFIED concept; no photographs or original measurements available'
+doc.recompute()
+finals=[tray,lid,carrier]
+for ob in doc.Objects:
+    if hasattr(ob,'ViewObject') and ob.ViewObject: ob.ViewObject.Visibility=ob in finals
+if App.GuiUp:
+    import FreeCADGui as Gui
+    for ob,col in [(tray,(0.22,0.28,0.34)),(lid,(0.76,0.79,0.82)),(carrier,(0.9,0.55,0.14))]: ob.ViewObject.ShapeColor=col
+    Gui.activeDocument().activeView().viewAxonometric(); Gui.activeDocument().activeView().fitAll()
+
+def validate():
+    for ob in finals:
+        if ob.Shape.isNull() or not ob.Shape.isValid() or len(ob.Shape.Solids)!=1:
+            raise RuntimeError('Invalid or disconnected solid: '+ob.Name)
+    for a,b in [(tray,lid),(tray,carrier),(lid,carrier)]:
+        if a.Shape.common(b.Shape).Volume > 1e-6: raise RuntimeError('Parts overlap: '+a.Name+' / '+b.Name)
+validate()
+doc.saveAs(os.path.join(OUT,'Kodak14n_UNVERIFIED_Concept.FCStd'))
+Part.export(finals,os.path.join(OUT,'assembly_UNVERIFIED.step'))
+report={'FreeCAD':App.Version(),'status':'UNVERIFIED dimensional concept; no photos available','parts':{},'checks':[]}
+triangles={}
+for ob in finals:
+    shape=ob.Shape.copy()
+    # Flat lid outside face and carrier flange face sit on the print bed.
+    if ob==lid: shape.rotate(App.Vector(),App.Vector(1,0,0),180)
+    if ob==carrier: shape.rotate(App.Vector(),App.Vector(0,1,0),90)
+    bb=shape.BoundBox
+    shape.translate(App.Vector(-bb.XMin,-bb.YMin,-bb.ZMin))
+    mesh=MeshPart.meshFromShape(Shape=shape,LinearDeflection=0.08,AngularDeflection=0.18,Relative=False)
+    mesh.write(os.path.join(OUT,ob.Name+'_UNVERIFIED.stl'))
+    ob.Shape.exportStep(os.path.join(OUT,ob.Name+'_UNVERIFIED.step'))
+    report['parts'][ob.Name]={'valid':ob.Shape.isValid(),'solids':len(ob.Shape.Solids),'volume_mm3':ob.Shape.Volume,'stl_closed':mesh.isSolid(),'triangles':mesh.CountFacets}
+    verts,faces=ob.Shape.tessellate(0.15)
+    triangles[ob.Name]=[[[verts[j].x,verts[j].y,verts[j].z] for j in f] for f in faces]
+    if not mesh.isSolid(): raise RuntimeError('STL not closed: '+ob.Name)
+report['checks'].append('Default solids valid, single solid each; meshes closed; pairwise overlap <=1e-6 mm3')
+# Confirm saved native expressions can drive a real dimension change, then restore.
+sheet.set('B2','80 mm'); doc.recompute(); validate()
+assert abs(tray.Shape.BoundBox.XLength-80)<1e-6
+report['checks'].append('Length changed from 75 to 80 mm; solid validity and assembly noninterference passed')
+sheet.set('B2','75 mm'); doc.recompute(); validate()
+with open(os.path.join(OUT,'validation.json'),'w') as f: json.dump(report,f,indent=2)
+with open(os.path.join(OUT,'preview_geometry.json'),'w') as f: json.dump(triangles,f)
+print('SUCCESS: '+OUT)

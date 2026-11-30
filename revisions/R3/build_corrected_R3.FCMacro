@@ -1,0 +1,193 @@
+"""Photo-informed revision R3. All fit dimensions remain provisional.
+Run in FreeCAD 1.0+. Native expressions remain editable after saving.
+"""
+import os,json,csv,math
+import FreeCAD as App
+import Part,MeshPart
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'corrected_revision_R3')
+os.makedirs(OUT,exist_ok=True)
+doc=App.newDocument('Kodak14n_Photo_R3')
+sheet=doc.addObject('Spreadsheet::Sheet','Parameters')
+sheet.Label='Parameters - photo estimates and design allowances'
+sheet.set('A1','Parameter'); sheet.set('B1','mm'); sheet.set('C1','Basis / verify')
+params=[
+('Length',140,'PHOTO ESTIMATE: total including cap; roughly 14 grid intervals'),
+('Width',40,'PHOTO ESTIMATE: main body roughly 4 grid intervals'),
+('Height',13,'PHOTO ESTIMATE: thin body side view; verify thickness'),
+('CapLength',18,'PHOTO ESTIMATE: enlarged rear cap axial extent'),
+('CapWidth',46,'PHOTO ESTIMATE: cap wider than body'),
+('CapHeight',17,'PHOTO ESTIMATE: cap thicker than body'),
+('CapRadius',6,'APPROXIMATION: curved rear upper cap corner in side view'),
+('NoseLength',8,'PHOTO ESTIMATE: replaceable five-slot contact nose'),
+('Wall',1.5,'DESIGN allowance; print/material dependent'),
+('Floor',1.5,'DESIGN allowance'),('LidThickness',1.5,'DESIGN allowance'),
+('FitGap',0.2,'DESIGN per-side locating clearance'),('TongueDepth',1.5,'DESIGN'),('TongueWall',1,'DESIGN'),
+('BossRadius',2.7,'DESIGN screw boss'),('BossInset',3,'DESIGN screw center from side'),
+('PilotDiameter',1.6,'DESIGN: verify actual screw'),('ClearanceDiameter',2,'DESIGN: verify actual screw'),
+('HeadDiameter',3.5,'DESIGN: verify actual screw'),('HeadDepth',0.5,'DESIGN: verify actual screw'),
+('ElectronicsLength',20,'DESIGN rear bay allocation; no board assumed'),('DividerThickness',1.2,'DESIGN'),
+('DividerHeight',6,'DESIGN above floor'),('WireWidth',5,'DESIGN'),('WireDepth',3,'DESIGN'),
+('SlotPitch',5.5,'PHOTO ESTIMATE five narrow slots, equal pitch approximation'),
+('SlotWidth',1.8,'PHOTO ESTIMATE; verify at original nose'),
+('SlotFirstY',4,'PHOTO ESTIMATE first narrow slot center from Y=0'),
+('SlotLength',6,'PHOTO ESTIMATE axial opening depth'),('SlotDepth',4,'ASSUMPTION: hidden internal slot depth'),
+('KeyWidth',3.5,'PHOTO ESTIMATE wider sixth opening; no terminal assumed'),
+('KeyCenterY',34,'PHOTO ESTIMATE keyed opening center'),
+('FlangeLength',3,'DESIGN nose internal mounting spigot length'),
+('IndentX',16,'PHOTO ESTIMATE groove center from contact end'),
+('IndentLength',20,'PHOTO ESTIMATE groove axis runs along Y, vertical in annotated photo'),
+('IndentDepth',2,'USER SPECIFIED: half-cylinder depth; radius equals depth'),
+('IndentWeb',1.2,'DESIGN minimum backing web below groove'),
+('TabLength',9,'PHOTO ESTIMATE axial projection from enlarged cap toward contacts'),
+('TabWidth',20,'PHOTO ESTIMATE transverse tab width'),
+('TabThickness',2,'PHOTO ESTIMATE tab thickness above body face'),
+('TabHolePitch',12,'PHOTO ESTIMATE two tab screw center spacing'),
+('LockSeatDiameter',11,'PHOTO ESTIMATE visible rotary lock seat; no mechanism modeled'),
+('LockSeatDepth',4,'ASSUMPTION hidden lock pocket depth'),
+('LockAxleDiameter',3,'ASSUMPTION provision only; measure original hardware'),
+]
+rows={}
+for r,(n,v,b) in enumerate(params,2):
+    rows[n]=r; sheet.set('A'+str(r),n); sheet.set('B'+str(r),str(v)+' mm'); sheet.setAlias('B'+str(r),n); sheet.set('C'+str(r),b)
+sheet.setColumnWidth('A',190); sheet.setColumnWidth('B',85); sheet.setColumnWidth('C',590)
+r=len(params)+4
+sheet.set('A'+str(r),'Grid confirmed'); sheet.set('B'+str(r),'10 mm'); sheet.set('C'+str(r),'User confirmed main mat grid spacing. All other photo estimates remain provisional.')
+def ex(o,p,s): o.setExpression(p,s.replace('p.','Parameters.'))
+def box(n,l,w,h,x='0 mm',y='0 mm',z='0 mm'):
+    o=doc.addObject('Part::Box',n)
+    for p,s in [('Length',l),('Width',w),('Height',h),('Placement.Base.x',x),('Placement.Base.y',y),('Placement.Base.z',z)]: ex(o,p,s)
+    return o
+def cyl(n,r,h,x,y,z,axis='z'):
+    o=doc.addObject('Part::Cylinder',n)
+    if axis=='x': o.Placement.Rotation=App.Rotation(App.Vector(0,0,1),App.Vector(1,0,0))
+    if axis=='y': o.Placement.Rotation=App.Rotation(App.Vector(0,0,1),App.Vector(0,1,0))
+    for p,s in [('Radius',r),('Height',h),('Placement.Base.x',x),('Placement.Base.y',y),('Placement.Base.z',z)]: ex(o,p,s)
+    return o
+def fuse(n,sh):
+    o=doc.addObject('Part::MultiFuse',n); o.Shapes=sh; o.Refine=True; return o
+def cut(n,a,b):
+    o=doc.addObject('Part::Cut',n); o.Base=a; o.Tool=b; o.Refine=True; return o
+def common(n,a,b):
+    o=doc.addObject('Part::Common',n); o.Base=a; o.Tool=b; o.Refine=True; return o
+# Rounded cap envelope: native box union cylinder trimmed to quarter-circle corner.
+capz='(p.Height-p.CapHeight)/2'
+capy='(p.Width-p.CapWidth)/2'
+capx='p.Length-p.CapLength'
+capfull=box('CapEnvelope','p.CapLength','p.CapWidth','p.CapHeight',capx,capy,capz)
+corner=box('CapRearUpperCorner','p.CapRadius','p.CapWidth+2 mm','p.CapRadius','p.Length-p.CapRadius',f'{capy}-1 mm','(p.Height+p.CapHeight)/2-p.CapRadius')
+capbase=cut('CapWithoutCorner',capfull,corner)
+roundcyl=cyl('CapCornerRadius','p.CapRadius','p.CapWidth','p.Length-p.CapRadius',capy,'(p.Height+p.CapHeight)/2-p.CapRadius','y')
+roundclip=common('CapCornerQuarter',roundcyl,corner)
+cap=fuse('CurvedRearCap',[capbase,roundclip])
+outer=box('BodyEnvelope','p.Length-p.CapLength-p.NoseLength-p.FitGap','p.Width','p.Height-p.LidThickness','p.NoseLength+p.FitGap')
+tray=fuse('BodyWithCap',[outer,cap])
+cavity=box('CellControlCavity','p.Length-p.CapLength-p.Wall-p.NoseLength','p.Width-2*p.Wall','p.Height+1 mm','p.NoseLength','p.Wall','p.Floor')
+tray=cut('OpenTray',tray,cavity)
+dividerx='p.Length-p.CapLength-p.Wall-p.ElectronicsLength-p.DividerThickness'
+div=box('BayDivider','p.DividerThickness','p.Width-2*p.Wall','p.DividerHeight',dividerx,'p.Wall','p.Floor')
+wire=box('WirePassage','p.DividerThickness+2 mm','p.WireWidth','p.WireDepth+1 mm',dividerx+'-1 mm','(p.Width-p.WireWidth)/2','p.Floor+p.DividerHeight-p.WireDepth')
+div=cut('NotchedDivider',div,wire)
+frontaxis='p.NoseLength+p.FlangeLength+p.BossInset'
+rearaxis='p.Length-p.CapLength-p.TabLength-p.BossInset'
+axes=[(x,y) for x in [frontaxis,rearaxis] for y in ['p.BossInset','p.Width-p.BossInset']]
+boss=[cyl('Boss'+str(i),'p.BossRadius','p.Height-p.LidThickness-p.Floor',x,y,'p.Floor') for i,(x,y) in enumerate(axes)]
+tray=fuse('TrayWithBosses',[tray,div]+boss)
+holes=[cyl('Pilot'+str(i),'p.PilotDiameter/2','p.Height',x,y,'p.Floor') for i,(x,y) in enumerate(axes)]
+# Side screws secure nose spigot to tray. Hardware is omitted.
+nx='p.NoseLength+p.FlangeLength/2'
+for i,y in enumerate(['-1 mm','p.Width-p.Wall-1 mm']):
+    holes.append(cyl('NoseSideClearance'+str(i),'p.ClearanceDiameter/2','p.Wall+2 mm',nx,y,'p.Height/2','y'))
+# End cap seat and central axle are only provisions for measured original hardware.
+holes.append(cyl('LockSeat','p.LockSeatDiameter/2','p.LockSeatDepth+1 mm','p.Length-p.LockSeatDepth','p.Width/2','p.Height/2','x'))
+holes.append(cyl('LockAxle','p.LockAxleDiameter/2','p.CapLength+2 mm','p.Length-p.CapLength-1 mm','p.Width/2','p.Height/2','x'))
+tray=cut('TrayBeforeTab',tray,fuse('TrayHoleTools',holes))
+# Fixed roof behind the shortened lid keeps the cap tab from trapping the lid.
+roof=box('FixedRoofUnderTab','p.TabLength','p.Width','p.LidThickness','p.Length-p.CapLength-p.TabLength','0 mm','p.Height-p.LidThickness')
+tab=box('CapProjectingTab','p.TabLength','p.TabWidth','p.TabThickness','p.Length-p.CapLength-p.TabLength','(p.Width-p.TabWidth)/2','p.Height')
+tray=fuse('TrayWithCapTab',[tray,roof,tab])
+tabholes=[]
+for i,side in enumerate(['-','+']):
+    y='p.Width/2'+side+'p.TabHolePitch/2'
+    tabholes.append(cyl('TabClearance'+str(i),'p.ClearanceDiameter/2','p.TabThickness+p.LidThickness+2 mm','p.Length-p.CapLength-p.TabLength/2',y,'p.Height-p.LidThickness-1 mm'))
+    tabholes.append(cyl('TabHeadRecess'+str(i),'p.HeadDiameter/2','p.HeadDepth+1 mm','p.Length-p.CapLength-p.TabLength/2',y,'p.Height+p.TabThickness-p.HeadDepth'))
+tray=cut('Tray',tray,fuse('TabHoleTools',tabholes)); tray.Label='Tray + curved cap + projecting tab'
+
+
+lid=box('LidPlate','p.Length-p.CapLength-p.TabLength-p.NoseLength-2*p.FitGap','p.Width','p.LidThickness','p.NoseLength+p.FitGap','0 mm','p.Height-p.LidThickness')
+longstart='p.NoseLength+p.FlangeLength+2*p.BossInset'
+longlength='p.Length-p.CapLength-p.TabLength-p.BossInset-p.BossRadius-p.FitGap-('+longstart+')'
+tongues=[]
+for i,y in enumerate(['p.Wall+p.FitGap','p.Width-p.Wall-p.FitGap-p.TongueWall']):
+    tongues.append(box('SideTongue'+str(i),longlength,'p.TongueWall','p.TongueDepth',longstart,y,'p.Height-p.LidThickness-p.TongueDepth'))
+# A 2 mm-deep indent would break through the old 1.5 mm lid.
+# Add a local underside backing pad so the groove retains IndentWeb material.
+backing=box('IndentBacking','2*p.IndentDepth+2*p.IndentWeb','p.IndentLength+2*p.IndentWeb','p.IndentDepth+p.IndentWeb','p.IndentX-p.IndentDepth-p.IndentWeb','(p.Width-p.IndentLength)/2-p.IndentWeb','p.Height-p.IndentDepth-p.IndentWeb')
+lid=fuse('BackedLid',[lid,backing]+tongues)
+groove=cyl('HalfCylinderIndentTool','p.IndentDepth','p.IndentLength','p.IndentX','(p.Width-p.IndentLength)/2','p.Height','y')
+lid=cut('IndentedLid',lid,groove)
+lidholes=[]
+for i,(x,y) in enumerate(axes):
+    lidholes.append(cyl('LidHole'+str(i),'p.ClearanceDiameter/2','p.LidThickness+2 mm',x,y,'p.Height-p.LidThickness-1 mm'))
+    lidholes.append(cyl('LidHead'+str(i),'p.HeadDiameter/2','p.HeadDepth+1 mm',x,y,'p.Height-p.HeadDepth'))
+lid=cut('Lid',lid,fuse('LidHoleTools',lidholes)); lid.Label='Removable lid / 2 mm-deep half-cylinder indent'
+
+nose=box('NoseBlank','p.NoseLength','p.Width','p.Height')
+flange=box('NoseMountSpigot','p.FlangeLength','p.Width-2*p.Wall-2*p.FitGap','p.Height-p.LidThickness-p.Floor-2*p.FitGap','p.NoseLength','p.Wall+p.FitGap','p.Floor+p.FitGap')
+nose=fuse('NoseWithSpigot',[nose,flange])
+slots=[]
+for i in range(5):
+    slots.append(box('NarrowContactSlot'+str(i+1),'p.SlotLength+1 mm','p.SlotWidth','p.SlotDepth+1 mm','-1 mm',f'p.SlotFirstY+{i}*p.SlotPitch-p.SlotWidth/2','-1 mm'))
+slots.append(box('WideKeyOpening','p.SlotLength+1 mm','p.KeyWidth','p.SlotDepth+1 mm','-1 mm','p.KeyCenterY-p.KeyWidth/2','-1 mm'))
+for i,y in enumerate(['p.Wall+p.FitGap-1 mm','p.Width-p.Wall-p.FitGap-4 mm']):
+    slots.append(cyl('SpigotPilot'+str(i),'p.PilotDiameter/2','5 mm',nx,y,'p.Height/2','y'))
+nose=cut('ContactNose',nose,fuse('NoseTools',slots)); nose.Label='Bottom-opening contact slots + key / NO metal terminals'
+finals=[tray,lid,nose]
+for ob in finals:
+    ob.addProperty('App::PropertyString','Status','Verification'); ob.Status='PHOTO-INFORMED / FIT UNVERIFIED / hidden hardware not replicated'
+doc.recompute()
+def validate():
+    for ob in finals:
+        assert not ob.Shape.isNull() and ob.Shape.isValid() and len(ob.Shape.Solids)==1,ob.Name
+    for i,a in enumerate(finals):
+        for b in finals[i+1:]: assert a.Shape.common(b.Shape).Volume<1e-6,(a.Name,b.Name)
+validate()
+for i in range(5):
+    tool=doc.getObject('NarrowContactSlot'+str(i+1))
+    assert abs(tool.Shape.BoundBox.ZMax-sheet.get('B'+str(rows['SlotDepth'])).Value)<1e-6
+assert abs(groove.Radius.Value-2)<1e-6
+assert abs(groove.Shape.BoundBox.ZMin-11)<1e-6
+assert not lid.Shape.isInside(App.Vector(16,20,11.1),1e-6,True)
+assert lid.Shape.isInside(App.Vector(16,20,10.5),1e-6,True)
+assert tray.Shape.isInside(App.Vector(114,12,14),1e-6,True)
+for ob in doc.Objects:
+    if ob.ViewObject: ob.ViewObject.Visibility=ob in finals
+if App.GuiUp:
+    import FreeCADGui as Gui
+    for ob,col in [(tray,(.25,.33,.4)),(lid,(.72,.78,.82)),(nose,(.8,.55,.25))]: ob.ViewObject.ShapeColor=col
+    Gui.activeDocument().activeView().viewAxonometric(); Gui.activeDocument().activeView().fitAll()
+doc.saveAs(os.path.join(OUT,'Kodak14n_Photo_R3_FIT_UNVERIFIED.FCStd'))
+report={'status':'Photo-informed R3, 10 mm main grid confirmed by user; fit NOT verified','FreeCAD':App.Version(),'parts':{},'checks':[]}
+triangles={}
+for ob in finals:
+    shape=ob.Shape.copy()
+    if ob==lid: shape.rotate(App.Vector(),App.Vector(1,0,0),180)
+    bb=shape.BoundBox; shape.translate(App.Vector(-bb.XMin,-bb.YMin,-bb.ZMin))
+    mesh=MeshPart.meshFromShape(Shape=shape,LinearDeflection=.06,AngularDeflection=.15,Relative=False)
+    assert mesh.isSolid(),ob.Name
+    mesh.write(os.path.join(OUT,ob.Name+'.stl')); ob.Shape.exportStep(os.path.join(OUT,ob.Name+'.step'))
+    report['parts'][ob.Name]={'valid':True,'solids':1,'volume_mm3':ob.Shape.Volume,'closed_STL':True,'triangles':mesh.CountFacets}
+    v,f=ob.Shape.tessellate(.12); triangles[ob.Name]=[[[v[j].x,v[j].y,v[j].z] for j in t] for t in f]
+Part.export(finals,os.path.join(OUT,'assembly.step'))
+report['checks'].append('Targeted checks: slots open at Z=0 and end at Z=4; half-cylinder radius/depth 2 mm; intact backing web; projecting tab material present')
+report['checks'].append('All three native solids valid; closed STL meshes; no assembled solid overlap')
+for name,val in [('Length',145),('Width',42),('Height',14)]:
+    row=rows[name]; old=next(v for n,v,b in params if n==name)
+    sheet.set('B'+str(row),str(val)+' mm'); doc.recompute(); validate()
+    report['checks'].append(name+' edit to '+str(val)+' mm passed recompute and interference checks')
+    sheet.set('B'+str(row),str(old)+' mm'); doc.recompute()
+validate()
+with open(os.path.join(OUT,'validation.json'),'w') as f: json.dump(report,f,indent=2)
+with open(os.path.join(OUT,'parameters.csv'),'w',newline='') as f:
+    w=csv.writer(f); w.writerow(['Parameter','Default_mm','Basis']); w.writerows(params)
+with open(os.path.join(OUT,'preview_geometry.json'),'w') as f: json.dump(triangles,f)
+print('SUCCESS '+OUT)

@@ -1,0 +1,44 @@
+{
+  "status": "Photo-informed R6, 10 mm main grid confirmed by user; fit NOT verified",
+  "FreeCAD": [
+    "1",
+    "0",
+    "2",
+    "39319 (Git)",
+    "https://github.com/FreeCAD/FreeCAD",
+    "2025/08/05 20:19:07",
+    "(HEAD detached at 1.0.2)",
+    "256fc7eff3379911ab5daf88e10182c509aa8052"
+  ],
+  "parts": {
+    "Tray": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 27079.874946863514,
+      "closed_STL": true,
+      "triangles": 5228
+    },
+    "Lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 6155.939668238815,
+      "closed_STL": true,
+      "triangles": 2944
+    },
+    "ContactNose": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 5114.920045613621,
+      "closed_STL": true,
+      "triangles": 852
+    }
+  },
+  "checks": [
+    "Targeted checks: slots open on top Z=13.5 and extend down to Z=9.5; half-cylinder radius/depth 2 mm; intact backing web; projecting tab material present",
+    "R6: connector slots positioned by measured nearest-edge offsets; continuous longitudinal and front-perimeter chamfer tools driven by EdgeChamfer",
+    "All three native solids valid; closed STL meshes; no assembled solid overlap",
+    "Length edit to 140 mm passed recompute and interference checks",
+    "Width edit to 42 mm passed recompute and interference checks",
+    "Height edit to 14 mm passed recompute and interference checks"
+  ]
+}

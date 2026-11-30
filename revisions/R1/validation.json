@@ -1,0 +1,42 @@
+{
+  "FreeCAD": [
+    "1",
+    "0",
+    "2",
+    "39319 (Git)",
+    "https://github.com/FreeCAD/FreeCAD",
+    "2025/08/05 20:19:07",
+    "(HEAD detached at 1.0.2)",
+    "256fc7eff3379911ab5daf88e10182c509aa8052"
+  ],
+  "status": "UNVERIFIED dimensional concept; no photos available",
+  "parts": {
+    "Tray": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 17644.448708993586,
+      "stl_closed": true,
+      "triangles": 1752
+    },
+    "Lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 6330.591510590233,
+      "stl_closed": true,
+      "triangles": 2332
+    },
+    "BlankCarrier": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 349.52,
+      "stl_closed": true,
+      "triangles": 28
+    }
+  },
+  "checks": [
+    "Default solids valid, single solid each; meshes closed; pairwise overlap <=1e-6 mm3",
+    "Length changed from 75 to 80 mm; solid validity and assembly noninterference passed",
+    "Saved FCStd reopened and Width changed 40 to 42 mm successfully, then restored",
+    "export_current macro executed; assembly STEP reimported as three solids"
+  ]
+}

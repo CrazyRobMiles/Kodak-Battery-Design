@@ -1,0 +1,23 @@
+# Kodak DCS Pro 14n enclosure — corrected revision R3
+
+R3 incorporates the user's marked `comments.jpg` and supersedes R2. The native FreeCAD model, three individual STEP/STL files and assembly STEP all contain these corrections:
+
+* **Red — inverted contact openings.** Five narrow slots and the wider keyed opening now open on the **bottom Z=0 face**, with a closed top. Their Y positions and spacing are unchanged. This is a thickness-direction correction, not a left/right change in terminal order. Slot depth remains the provisional 4 mm default; no electrical terminals or pinout are modeled.
+* **Yellow — projecting rear-cap tab.** A centered tab extends 9 mm axially from the wider cap toward the contact end. Default tab width is 20 mm and thickness above the body face is 2 mm. It has two recessed screw provisions at 12 mm pitch. All these tab dimensions and hole positions are photo estimates or design allowances, not user-confirmed measurements. TabLength, TabWidth, TabThickness and TabHolePitch are editable.
+* **Blue — half-cylinder indent.** The previous raised rib is removed. A half-cylinder with **radius 2 mm** is cut into the broad face, giving the user-specified **2 mm depth** and a 4 mm opening width. Its long axis is Y, vertical in the annotated photo, and lies in the broad face; the cylinder axis is not normal to that face. Its provisional length is 20 mm and center position X=16 mm from the contact end. IndentDepth controls both radius and depth, keeping a true semicircular cross-section. IndentLength and IndentX remain editable.
+
+The old 1.5 mm lid would be perforated by the 2 mm recess. A local underside pad now preserves a 1.2 mm backing web beneath the deepest point. At default dimensions the groove bottom is Z=11 mm, the local underside is Z=9.8 mm, and the lid's outside datum is Z=13 mm. This reduces local internal clearance; include it when checking your cells, insulation and electronics.
+
+The new cap tab is integral with the tray. To keep it from trapping the lid, a fixed 9 mm-wide roof strip bridges the rear bay below it, and the removable lid ends 0.2 mm ahead of that strip. Rear lid screws and locating tongues move forward accordingly. The cap tab reaches toward X=113 mm; the removable lid spans X=8.2..112.8 mm. The fixed roof reduces the opening available for installing the electronics, while preserving the underlying nominal bay volume. The tab screw holes are geometric provisions only: actual hardware, length, engagement and original cap retention must still be established. This is a printable mechanical adaptation rather than a claim to reproduce the original construction internally.
+
+## Open and edit
+
+Open `Kodak14n_Photo_R3_FIT_UNVERIFIED.FCStd` in FreeCAD 1.0 or later. Open **Parameters**, edit column B and recompute. All final geometry uses native expressions, primitives and Boolean features. No external Python feature module is needed. `parameters.csv` lists the defaults and their basis. `export_R3.FCMacro` saves and exports the active R3 document after edits. The builder macro in the parent folder constructs a new default model into `corrected_revision_R3`; it overwrites its default output filenames rather than updating a customized document.
+
+Parts are Tray (including cap/tab), Lid and ContactNose. STEP exports use assembled coordinates. STL parts are independently translated to their bed datum, in mm; the lid is flipped outside-face down. The nose now has bottom-facing slots, so check supports or reorient before slicing. Check the tray's cap offset, tab, fixed roof and other overhangs in the slicer as well. These exports do not guarantee support-free printing.
+
+## Remaining measurements
+
+The 10 mm mat grid and the indent's 2 mm depth are user-confirmed. Overall length 140 mm, main body width 40 mm, main body thickness 13 mm, and cap dimensions 18 × 46 × 17 mm remain photo estimates. The groove's length and position, tab dimensions, terminal dimensions, cap curvature, screw locations and all camera engagement dimensions need direct checks. The lock remains a provisional empty seat and axle passage, not a functioning mechanism. Original edge transitions and finger recesses are not fully reproduced. Keep minimum wall stock, fastener clearance and positive locating tongue lengths when changing parameters. No electrical design has been added.
+
+The three default parts pass native single-solid validity, closed STL and assembly noninterference checks. Targeted checks confirm the bottom slot orientation, 2 mm groove radius/depth, retained backing web and projecting tab. Parameter variation checks and saved-file/export checks are recorded in `validation.json`. These checks establish CAD integrity, not physical camera fit or electrical compatibility.

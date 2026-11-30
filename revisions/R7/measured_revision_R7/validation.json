@@ -1,0 +1,59 @@
+{
+  "status": "Photo-informed R7, 10 mm main grid confirmed by user; fit NOT verified",
+  "FreeCAD": [
+    "1",
+    "0",
+    "2",
+    "39319 (Git)",
+    "https://github.com/FreeCAD/FreeCAD",
+    "2025/08/05 20:19:07",
+    "(HEAD detached at 1.0.2)",
+    "256fc7eff3379911ab5daf88e10182c509aa8052"
+  ],
+  "parts": {
+    "Tray": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 11980.81591061768,
+      "closed_STL": true,
+      "triangles": 5410
+    },
+    "Lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 5026.614827474482,
+      "closed_STL": true,
+      "triangles": 2936
+    },
+    "ContactNose": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4787.815417832718,
+      "closed_STL": true,
+      "triangles": 914
+    },
+    "Handle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 15259.67070228886,
+      "closed_STL": true,
+      "triangles": 2172
+    }
+  },
+  "checks": [
+    "Targeted checks: slots open on top Z=13.5 and extend down to Z=9.5; half-cylinder radius/depth 2 mm; intact backing web; projecting tab material present",
+    "R7: connector slots positioned by measured nearest-edge offsets; two opposite measured top-face slopes; 3/6 mm inward and 7.85 mm Z; separate countersunk handle",
+    "All four native solids valid; closed STL meshes; no assembled solid overlap",
+    "Length edit to 140 mm passed recompute and interference checks",
+    "Width edit to 42 mm passed recompute and interference checks",
+    "Height edit to 14 mm passed recompute and interference checks",
+    "Measured overall length, handle height and six nearest-edge slot offsets/widths verified in reopened native model",
+    "Opposite top-face bevel tools verified: 7.85 mm Z, near 3 mm and far 6 mm inward",
+    "Both handle countersinks are conical 90-degree included geometry and coaxial with segment pilot holes",
+    "Handle separation checked at 1, 5 and 20 mm axial withdrawal after screw removal",
+    "TopViewUpperDepth parameter edit passed native recompute and four-part noninterference",
+    "BevelZHeight parameter edit passed native recompute and four-part noninterference",
+    "TabWidth parameter edit passed native recompute and four-part noninterference",
+    "Full and separate assembly STEP round trips passed (4/3/1 solids); all four STL exports closed"
+  ]
+}

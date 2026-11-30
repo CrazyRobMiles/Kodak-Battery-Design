@@ -1,0 +1,52 @@
+{
+  "status": "Photo-informed R5, 10 mm main grid confirmed by user; fit NOT verified",
+  "FreeCAD": [
+    "1",
+    "0",
+    "2",
+    "39319 (Git)",
+    "https://github.com/FreeCAD/FreeCAD",
+    "2025/08/05 20:19:07",
+    "(HEAD detached at 1.0.2)",
+    "256fc7eff3379911ab5daf88e10182c509aa8052"
+  ],
+  "parts": {
+    "Tray": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 25707.12609728333,
+      "closed_STL": true,
+      "triangles": 5218
+    },
+    "Lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 6527.939668238816,
+      "closed_STL": true,
+      "triangles": 2944
+    },
+    "ContactNose": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4838.245045613621,
+      "closed_STL": true,
+      "triangles": 852
+    }
+  },
+  "checks": [
+    "Targeted checks: slots open on top Z=13 and extend down to Z=9; half-cylinder radius/depth 2 mm; intact backing web; projecting tab material present",
+    "R5: connector row mirrored across Y; continuous longitudinal and front-perimeter chamfer tools driven by EdgeChamfer",
+    "All three native solids valid; closed STL meshes; no assembled solid overlap",
+    "Length edit to 145 mm passed recompute and interference checks",
+    "Width edit to 42 mm passed recompute and interference checks",
+    "Height edit to 14 mm passed recompute and interference checks",
+    "R5 native document reopened; all three solids valid and noninterfering",
+    "Six reversed slot centers probed open on top and closed below; wide slot center Y=6 mm",
+    "Chamfer material removal and retained stock probed along body to X=121 mm, on lid, and around connector face",
+    "EdgeChamfer=0.6 mm passed native recompute and solid/interference checks",
+    "EdgeChamfer=1.2 mm passed native recompute and solid/interference checks",
+    "IndentDepth=2.5 mm passed native recompute and solid/interference checks",
+    "TabLength=10 mm passed native recompute and solid/interference checks",
+    "R5 export macro executed; assembly STEP reimported as three valid solids"
+  ]
+}
