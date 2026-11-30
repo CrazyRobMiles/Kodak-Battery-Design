@@ -8,6 +8,7 @@ It is a case study as well as a collection of CAD files: the early assumptions, 
 
 ## Start here
 
+- [Read the starting conversation](starting-conversation.md): the original prompt and assistant response supplied by the user.
 - [Read the design conversation](conversation.md), including the photographs and clarification exchanges.
 - [Open the latest revision, R7](revisions/R7/measured_revision_R7/), or its [native FreeCAD document](revisions/R7/measured_revision_R7/Kodak14n_Photo_R7_FIT_UNVERIFIED.FCStd).
 - [Read the detailed R7 instructions and remaining measurements](revisions/R7/measured_revision_R7/README_R7.md).
@@ -67,4 +68,4 @@ No physical print fit, camera insertion, locking strength, load-bearing performa
 
 The useful result came from repeated human observation and correction: supplying additional angles, distinguishing top-face openings from row order, giving measured slot edges, and explaining which direction a bevel dimension describes. The AI generated and revised parametric geometry and exports, but also made mistakes visible in the early builds. Keeping those steps makes this repository an account of the process, rather than presenting the final preview as a one-shot reconstruction.
 
-The transcript is extracted from the saved user-facing messages. It omits internal instructions, hidden reasoning, tool traces, credentials and local computer paths. The earlier referenced ChatGPT conversation was available only as a short preview, which is clearly identified in the archive. Photo attachments come from the cached chat messages and may have lower resolution than the camera originals. No license has been selected for this repository; none is implied by this archive.
+The continuation transcript is extracted from the saved user-facing messages. It omits internal instructions, hidden reasoning, tool traces, credentials and local computer paths. The opening prompt and assistant response from the earlier referenced ChatGPT conversation were supplied by the user on 30 November 2026 and are included separately, with that provenance identified. Photo attachments come from the cached continuation messages and may have lower resolution than the camera originals. No license has been selected for this repository; none is implied by this archive.

@@ -4,11 +4,11 @@ This is the user-facing design discussion from 3 November 2026, extracted from t
 
 Links to old downloadable ZIPs now lead to the corresponding revision directory; deliverable and image links are repository-relative. The repository-publication discussion of 30 November is outside this design transcript.
 
-The chat began by referencing an earlier ChatGPT conversation titled **Design battery enclosure**. Only its bounded preview was supplied here. The original prompt visible in that preview was:
+The chat began by referencing an earlier ChatGPT conversation titled **Design battery enclosure**. The user supplied its opening prompt and assistant response on 30 November 2026; read that exchange first in [starting-conversation.md](starting-conversation.md). The original prompt was:
 
 > I want to create a design for a replacement battery for the Kodak DCS Pro 14n camera. I've uploaded some pictures taken against a ruled background and I'd like you to make some parametric 3D designs for use in the FreeCAD program. The battery should contain a compartment into which I can put the replacement battery cells and control circuitry.
 
-The full earlier conversation was not available; no additional content from it is claimed here.
+The starting-exchange transcript records the supplied prompt and response without claiming any additional earlier messages or attachments. The continuation below is extracted from the saved design session.
 
 ---
 

@@ -16,8 +16,8 @@
   },
   {
     "path": "conversation.md",
-    "bytes": 16833,
-    "sha256": "e6e1d42dca5bff7032423ead026ca4032ef1f3052fbab186f19b1e52b45b2fd7"
+    "bytes": 17038,
+    "sha256": "561b06394bcea75a4e04075eeda2d82b31bb985fc99f2ab7d4fdfd790ae2c4a6"
   },
   {
     "path": "photos/20261103_160245673_iOS.jpg",
@@ -96,8 +96,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 8368,
-    "sha256": "2bcf1349b86fcafcc2defc17a55f0a3353e4ff6ea07eea4e49e23254a1d68b81"
+    "bytes": 8589,
+    "sha256": "32c7701f1a38a7d9e3e2ea18dbf20b0058e4de162953537c5dc6c18693ca2c33"
   },
   {
     "path": "revisions/R1/assembly_UNVERIFIED.step",
@@ -598,5 +598,10 @@
     "path": "revisions/R7/measured_revision_R7/validation.json",
     "bytes": 2396,
     "sha256": "1a12061417ca95e5420e9a76cc753781e15ef7cd97c03d8425b13f721d135dc5"
+  },
+  {
+    "path": "starting-conversation.md",
+    "bytes": 3570,
+    "sha256": "908256c6b9d69f706675325aebc4b08f819b360a94e0e6a82f1fcbab68bb3556"
   }
 ]
