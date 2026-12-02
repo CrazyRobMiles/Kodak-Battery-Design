@@ -2,6 +2,30 @@
 
 This repository records an iterative attempt to design a replacement battery **enclosure** for the Kodak Professional DCS Pro 14n camera, using photographs, a 10 mm cutting-mat grid, user measurements and AI-assisted FreeCAD modeling.
 
+## Current build: Tiny-freecad
+
+The current build runs directly in Python using [Tiny-freecad](https://github.com/CrazyRobMiles/Tiny-freecad). You no longer need to load an FCMacro in FreeCAD to generate the latest enclosure.
+
+From this repository in PowerShell:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-view.txt
+.\.venv\Scripts\python.exe build.py --view
+```
+
+Edit **parameters.json** to change the dimensions, or run `build.py --watch` to rebuild in the viewer when that file changes. Add `--exploded` to inspect the separate handle, lid and contact nose. Omitting `--view` builds the STL files without opening a window.
+
+[Full setup, parameter, printing and native-export instructions](TINY_FREECAD.md) describe the new workflow. Tiny-freecad generates the STL parts and validation report in `build/`. For new STEP/FCStd files, `export_native.py` runs the same recipe with the installed native FreeCAD Python; Tiny-freecad itself cannot save those formats. The archived R1–R7 builds below retain the earlier macro workflow and are not overwritten by new parameter builds.
+
+The migration preserves the measured R7 geometry and its remaining fit assumptions. All eight regression tests pass with Tiny-freecad and native FreeCAD. Tiny-freecad's default part volumes differ from the archived R7 native solids by less than 0.027%, with closed meshes and no part interference. Physical camera fit remains unverified.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+## Design history
+
 It is a case study as well as a collection of CAD files: the early assumptions, mistaken interpretations and subsequent corrections are preserved. The archive shows why photographs help establish shape, while measurements and clear reference directions remain essential.
 
 ![Latest assembled and exploded model](revisions/R7/measured_revision_R7/preview_R7.png)
@@ -18,6 +42,10 @@ It is a case study as well as a collection of CAD files: the early assumptions, 
 
 | Location | Contents |
 |---|---|
+| `build.py`, `kodak_battery/` | Current Tiny-freecad geometry, build command, viewer and validation workflow |
+| `parameters.json`, `parameter_notes.json` | Editable dimensions in mm and their measurement/design provenance |
+| `export_native.py` | Optional command-line STEP/FCStd export using native FreeCAD Python |
+| `TINY_FREECAD.md`, `tests/` | Current workflow instructions and geometry regression tests |
 | `conversation.md` | Actual saved user/assistant design messages, progress updates and clarification questions; image and file links made portable |
 | `conversation-messages.json` | The same selected user-facing messages as structured data |
 | `photos/` | Fourteen image attachments recovered from the design conversation, including the marked-up corrections and angled views; capture metadata removed |

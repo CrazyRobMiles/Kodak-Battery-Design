@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "tiny_freecad_commit": "c2e2d1c6e45afd6f88cf9a789daf41a4a9a4ab75",
+  "tests": {
+    "tiny_freecad": "8 passed",
+    "FreeCAD_1_0_2": "8 passed"
+  },
+  "checks": [
+    "Four single closed solids; no assembled intersection above 1e-6 mm3",
+    "Exported STL round trips: closed edges and volume agreement",
+    "Tiny-freecad runner --no-view succeeded",
+    "Offscreen Tiny-freecad viewer screenshot rendered and inspected",
+    "Native CLI produced STEP and FCStd snapshot",
+    "Native export correctly rejects the Tiny-freecad backend"
+  ],
+  "volume_vs_R7_percent": {
+    "Tray": -0.02602058463438972,
+    "Lid": 0.00893886863708726,
+    "ContactNose": 0.0008074818448999821,
+    "Handle": -0.01393162138708659
+  },
+  "parts": {
+    "Tray": {
+      "volume_mm3": 11977.698432273768,
+      "closed": true,
+      "bounds_mm": [
+        8.2,
+        0.0,
+        0.0,
+        115.8,
+        40.0,
+        13.5
+      ],
+      "triangles": 3044
+    },
+    "Lid": {
+      "volume_mm3": 5027.064149970803,
+      "closed": true,
+      "bounds_mm": [
+        8.2,
+        2.4267515924655036,
+        10.3,
+        106.8,
+        35.14649681506899,
+        13.5
+      ],
+      "triangles": 1726
+    },
+    "ContactNose": {
+      "volume_mm3": 4787.854078572984,
+      "closed": true,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        0.0,
+        11.0,
+        40.0,
+        13.5
+      ],
+      "triangles": 606
+    },
+    "Handle": {
+      "volume_mm3": 15257.544782741701,
+      "closed": true,
+      "bounds_mm": [
+        107.0,
+        -3.0,
+        -2.25,
+        135.0,
+        43.00000000000001,
+        15.75
+      ],
+      "triangles": 1068
+    }
+  },
+  "physical_fit": "Unverified; original R7 assumptions still apply"
+}

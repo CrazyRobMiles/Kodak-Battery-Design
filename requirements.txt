@@ -1,0 +1,2 @@
+# Tested Tiny-freecad revision. Install this project in its own virtual environment.
+tiny-freecad @ git+https://github.com/CrazyRobMiles/Tiny-freecad.git@c2e2d1c6e45afd6f88cf9a789daf41a4a9a4ab75
